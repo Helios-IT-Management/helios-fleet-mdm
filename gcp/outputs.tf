@@ -8,6 +8,11 @@ output "load_balancer_ip_address" {
   value       = module.fleet.load_balancer_ip_address
 }
 
+output "ssl_policy_name" {
+  description = "The name of the GCP Compute SSL policy attached to the HTTPS load balancer."
+  value       = module.fleet.ssl_policy_name
+}
+
 output "cloud_run_service_name" {
   description = "The name of the deployed Fleet Cloud Run service."
   value       = module.fleet.cloud_run_service_name

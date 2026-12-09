@@ -54,15 +54,16 @@ module "project_factory" {
 }
 
 module "fleet" {
-  source          = "./byo-project"
-  project_id      = module.project_factory.project_id
-  dns_record_name = var.dns_record_name
-  dns_zone_name   = var.dns_zone_name
-  vpc_config      = var.vpc_config
-  fleet_config    = var.fleet_config
-  cache_config    = var.cache_config
-  database_config = var.database_config
-  region          = var.region
-  location        = var.location
-  secret_suffix   = var.secret_suffix
+  source            = "./byo-project"
+  project_id        = module.project_factory.project_id
+  dns_record_name   = var.dns_record_name
+  dns_zone_name     = var.dns_zone_name
+  vpc_config        = var.vpc_config
+  fleet_config      = var.fleet_config
+  cache_config      = var.cache_config
+  database_config   = var.database_config
+  region            = var.region
+  location          = var.location
+  secret_suffix     = var.secret_suffix
+  ssl_policy_config = var.ssl_policy_config
 }

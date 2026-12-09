@@ -10,6 +10,18 @@ resource "google_dns_managed_zone" "fleet_dns_zone" {
   dns_name = var.dns_zone_name
 }
 
+# Create SSL policy enforcing TLS 1.2+ on the HTTPS load balancer
+resource "google_compute_ssl_policy" "fleet_ssl_policy" {
+  project         = var.project_id
+  name            = coalesce(var.ssl_policy_config.name, "${var.prefix}-tls12")
+  profile         = var.ssl_policy_config.profile
+  min_tls_version = var.ssl_policy_config.min_tls_version
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
 # Configure the External HTTP(S) Load Balancer
 module "fleet_lb" {
   source  = "GoogleCloudPlatform/lb-http/google//modules/serverless_negs"
@@ -22,6 +34,7 @@ module "fleet_lb" {
   ssl                             = true
   https_redirect                  = true # Enforce HTTPS
   managed_ssl_certificate_domains = [local.managed_ssl_domain]
+  ssl_policy                      = google_compute_ssl_policy.fleet_ssl_policy.self_link
 
   # Backend Configuration
   backends = {

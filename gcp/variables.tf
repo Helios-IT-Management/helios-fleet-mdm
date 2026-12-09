@@ -156,3 +156,26 @@ variable "fleet_config" {
     extra_secret_env_vars  = {}
   }
 }
+
+variable "ssl_policy_config" {
+  description = "Configuration for the GCP Compute SSL policy attached to the Fleet HTTPS load balancer."
+  type = object({
+    name            = optional(string)
+    profile         = optional(string, "MODERN")
+    min_tls_version = optional(string, "TLS_1_2")
+  })
+  default = {
+    profile         = "MODERN"
+    min_tls_version = "TLS_1_2"
+  }
+
+  validation {
+    condition     = contains(["MODERN", "RESTRICTED"], var.ssl_policy_config.profile)
+    error_message = "ssl_policy_config.profile must be MODERN or RESTRICTED."
+  }
+
+  validation {
+    condition     = var.ssl_policy_config.min_tls_version == "TLS_1_2"
+    error_message = "ssl_policy_config.min_tls_version must be TLS_1_2 (highest minimum TLS version supported by google provider v6.35.0)."
+  }
+}
